@@ -1,0 +1,203 @@
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.btn-back {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #4a90d9;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.btn-back:hover {
+  text-decoration: underline;
+}
+
+.incident-detail-card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+}
+
+.incident-header {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.severity-badge,
+.status-badge {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.severity-low { background: #d4edda; color: #155724; }
+.severity-medium { background: #fff3cd; color: #856404; }
+.severity-high { background: #ffe5d0; color: #c0392b; }
+.severity-critical { background: #f8d7da; color: #721c24; }
+
+.status-new { background: #e3f2fd; color: #1976d2; }
+.status-in_progress { background: #fff3e0; color: #f57c00; }
+.status-resolved { background: #e8f5e9; color: #388e3c; }
+.status-closed { background: #f5f5f5; color: #616161; }
+
+.incident-title {
+  margin: 0 0 8px;
+  font-size: 24px;
+  color: #222;
+}
+
+.incident-type {
+  margin: 0 0 20px;
+  color: #666;
+  font-size: 16px;
+}
+
+.incident-section {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #eee;
+}
+
+.incident-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.incident-section h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: #444;
+}
+
+.incident-section p {
+  margin: 0;
+  color: #555;
+  line-height: 1.5;
+}
+
+.location-text {
+  font-weight: 500;
+  color: #333;
+}
+
+.description-text {
+  white-space: pre-wrap;
+}
+
+.incident-section a {
+  color: #4a90d9;
+  text-decoration: none;
+}
+
+.incident-section a:hover {
+  text-decoration: underline;
+}
+
+.incident-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-top: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.incident-meta {
+  display: flex;
+  gap: 20px;
+  padding: 12px 0;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: #777;
+}
+
+.meta-label {
+  margin-right: 6px;
+}
+
+.meta-value {
+  color: #333;
+  font-weight: 500;
+}
+
+.incident-actions {
+  display: flex;
+  gap: 12px;
+  padding-top: 16px;
+}
+
+.btn-edit,
+.btn-delete {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.btn-edit {
+  background: #4a90d9;
+  color: white;
+}
+
+.btn-edit:hover {
+  background: #3a7fc8;
+}
+
+.btn-delete {
+  background: #f0f0f0;
+  color: #c0392b;
+}
+
+.btn-delete:hover {
+  background: #ffebee;
+}
+
+.loading,
+.error,
+.not-found {
+  text-align: center;
+  padding: 40px 20px;
+  color: #666;
+}
+
+.error {
+  color: #e74c3c;
+  background: #fdf2f2;
+  border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+  .incident-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .incident-meta {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .incident-actions {
+    flex-direction: column;
+  }
+  
+  .container {
+    padding: 16px;
+  }
+}

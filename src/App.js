@@ -1,25 +1,23 @@
-import logo from './logo.svg';
 import './App.css';
-import { Button } from 'react-bootstrap';
 import 'bootstrap/dist/css/bootstrap.min.css';
-import Header from './comp/Header'
-import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
+import Header from './comp/Header';
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 
-import Home from './pages/home/ProductList';
-import ProductDetail from './pages/products/ProductDetail';
-import ProductForm from './pages/Froms/ProductForm';
+import IncidentList from './pages/home/incidentsList';
+import IncidentDetail from './pages/incidents/incidentsDetails';
+import IncidentForm from './pages/Forms/incidentsForm';
 
 function App() {
   return (
     <Router>
       <Header/>
-            <Routes>
-              <Route path="/" element={<Home/>}/>
-              <Route path="/products/:id" element={<ProductDetail/>}/>
-              <Route path="/products/new" element={<ProductForm />} />
-              <Route path="/products/edit/:id" element={<ProductForm />} />
-            </Routes>
-          </Router>
+        <Routes>
+          <Route path="/" element={<IncidentList />}/>
+          <Route path="/incidents/:id" element={<IncidentDetail/>}/>
+          <Route path="/incidents/new" element={<IncidentForm />} />
+          <Route path="/incidents/edit/:id" element={<IncidentForm />} />
+        </Routes>
+    </Router>
   );
 }
 

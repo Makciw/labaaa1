@@ -1,23 +1,19 @@
 {
-  "products": [
+  "incidents": [
     {
-      "name": "iPhone 13",
-      "price": "3000",
-      "category": "Смартфоны",
-      "description": "Плохой",
-      "image": "https://avatars.mds.yandex.net/get-marketpic/11387565/pic83b584a840518ee0091edd1a6889bdd7/orig",
-      "inStock": true,
-      "id": "45d7"
-    },
-    {
-      "id": "f812",
-      "name": "iPhone 13",
-      "price": "3000",
-      "category": "Смартфоны",
-      "description": "",
-      "image": "https://avatars.mds.yandex.net/get-marketpic/11387565/pic83b584a840518ee0091edd1a6889bdd7/orig",
-      "inStock": true,
-      "createdAt": "2026-02-20T15:35:44.998Z"
+      "id": "0f13",
+      "title": "Взлом с проникновением",
+      "type": "theft",
+      "severity": "high",
+      "location": "ЖК Брусника подъезд 1 кв 54",
+      "description": "Был произведён взлом ",
+      "date": "2026-03-09",
+      "time": "02:56",
+      "status": "new",
+      "reportedBy": "ОООО МАПС",
+      "contactPhone": "+7 9056272321",
+      "image": "",
+      "createdAt": "2026-03-10T13:15:23.971Z"
     }
   ]
 }

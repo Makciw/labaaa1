@@ -1,8 +1,11 @@
 import axios from 'axios';
 
-const API_URL = 'http://localhost:5000/products';
+const API_URL = process.env.REACT_APP_API_URL + '/incidents';
 
-export const productsAPI = {
+console.log('REACT_APP_API_URL:', process.env.REACT_APP_API_URL);
+console.log('API_URL:', API_URL);
+
+export const incidentsAPI = {
   getAll: () => axios.get(API_URL).then(res => res.data),
   getById: (id) => axios.get(`${API_URL}/${id}`).then(res => res.data),
   create: (data) => axios.post(API_URL, data).then(res => res.data),
