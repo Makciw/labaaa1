@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { incidentsAPI } from '../../api/incidents';
-import './incidentsForm.css';
+import './Form.css';
 
 function IncidentForm() {
   const { id } = useParams();
@@ -28,9 +28,13 @@ function IncidentForm() {
 
   useEffect(() => {
     if (isEditing) {
-      setLoading(true);
-      incidentsAPI.getById(id)
-        .then(data => {
+      const loadIncident = async () => {
+        try {
+          setLoading(true);
+          const API_URL = process.env.REACT_APP_API_URL + '/incidents';
+          const response = await axios.get(`${API_URL}/${id}`);
+          const data = response.data;
+          
           setFormData({
             title: data.title || '',
             type: data.type || '',
@@ -45,11 +49,13 @@ function IncidentForm() {
             image: data.image || ''
           });
           setLoading(false);
-        })
-        .catch(err => {
-          alert('Ошибка загрузки: ' + err.message);
+        } catch (err) {
+          console.error('Ошибка загрузки:', err);
+          alert('Не удалось загрузить данные');
           setLoading(false);
-        });
+        }
+      };
+      loadIncident();
     }
   }, [id, isEditing]);
 
@@ -59,11 +65,11 @@ function IncidentForm() {
       ...prev,
       [name]: type === 'checkbox' ? checked : value
     }));
-    
     if (errors[name]) {
       setErrors(prev => ({ ...prev, [name]: '' }));
     }
   };
+
 
   const validateForm = () => {
     const newErrors = {};

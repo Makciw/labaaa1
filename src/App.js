@@ -3,9 +3,9 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import Header from './comp/Header';
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 
-import IncidentList from './pages/home/incidentsList';
-import IncidentDetail from './pages/incidents/incidentsDetails';
-import IncidentForm from './pages/Forms/incidentsForm';
+import IncidentList from './pages/home/Home';
+import IncidentDetail from './pages/incidents/Detail';
+import IncidentForm from './pages/Forms/Form';
 
 function App() {
   return (

@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { incidentsAPI } from '../../api/incidents';
-import './incidentsDetails.css';
+import './Detail.css';
 
 const getSeverityLabel = (severity) => {
   const labels = {
@@ -54,26 +53,46 @@ function IncidentDetail() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    incidentsAPI.getById(id)
-      .then(data => {
-        setIncident(data);
-        setLoading(false);
-      })
-      .catch(err => {
-        console.error('Ошибка загрузки инцидента:', err);
-        setError(err.message || 'Не удалось загрузить данные');
-        setLoading(false);
-      });
+    loadIncident();
   }, [id]);
 
-  const handleDelete = async () => {
-    if (!window.confirm('Удалить этот инцидент?')) return;
-    
+  const loadIncident = async () => {
     try {
-      await incidentsAPI.delete(id);
-      navigate('/');
+      const API_URL = process.env.REACT_APP_API_URL + '/incidents';
+      const response = await axios.get(`${API_URL}/${id}`);
+      const data = response.data;
+      setIncident(data);
+      setLoading(false);
     } catch (err) {
-      alert('Ошибка при удалении: ' + err.message);
+      console.error('Ошибка загрузки:', err);
+      setError('Не удалось загрузить данные');
+      setLoading(false);
+    }
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      const API_URL = process.env.REACT_APP_API_URL + '/incidents';
+      await axios.put(`${API_URL}/${id}`, incident);
+      alert('Запись успешно обновлена!');
+      navigate('/');
+    } catch (error) {
+      console.error('Ошибка обновления:', error);
+      alert('Не удалось обновить запись');
+    }
+  };
+
+  const handleDelete = async () => {
+    if (window.confirm('Вы уверены, что хотите удалить эту запись?')) {
+      try {
+        const API_URL = process.env.REACT_APP_API_URL + '/incidents';
+        await axios.delete(`${API_URL}/${id}`);
+        navigate('/');
+      } catch (error) {
+        console.error('Ошибка удаления:', error);
+        alert('Не удалось удалить запись');
+      }
     }
   };
 
@@ -86,14 +105,9 @@ function IncidentDetail() {
       <Link to="/" className="btn-back">← Вернуться к списку</Link>
       
       <div className="incident-detail-card">
-        
         <div className="incident-header">
-          <span className={`severity-badge severity-${incident.severity}`}>
-            {getSeverityLabel(incident.severity)}
-          </span>
-          <span className={`status-badge status-${incident.status}`}>
-            {getStatusLabel(incident.status)}
-          </span>
+          <span className={`severity-badge severity-${incident.severity}`}>{getSeverityLabel(incident.severity)}</span>
+          <span className={`status-badge status-${incident.status}`}>{getStatusLabel(incident.status)}</span>
         </div>
         
         <h1 className="incident-title">{incident.title}</h1>
@@ -119,19 +133,13 @@ function IncidentDetail() {
         <div className="incident-section">
           <h3>Заявитель</h3>
           <p><strong>{incident.reportedBy}</strong></p>
-          {incident.contactPhone && (
-            <p><a href={`tel:${incident.contactPhone}`}>{incident.contactPhone}</a></p>
-          )}
+          {incident.contactPhone && <p><a href={`tel:${incident.contactPhone}`}>{incident.contactPhone}</a></p>}
         </div>
         
         {incident.image && (
           <div className="incident-section">
             <h3>Фото/видео</h3>
-            <img 
-              src={incident.image} 
-              alt="Место происшествия"
-              className="incident-image"
-            />
+            <img src={incident.image} alt="Место происшествия" className="incident-image" />
           </div>
         )}
         
@@ -143,22 +151,15 @@ function IncidentDetail() {
           {incident.createdAt && (
             <div className="meta-item">
               <span className="meta-label">Создан:</span>
-              <span className="meta-value">
-                {new Date(incident.createdAt).toLocaleDateString('ru-RU')}
-              </span>
+              <span className="meta-value">{new Date(incident.createdAt).toLocaleDateString('ru-RU')}</span>
             </div>
           )}
         </div>
         
         <div className="incident-actions">
-          <Link to={`/incidents/edit/${incident.id}`} className="btn-edit">
-            Редактировать
-          </Link>
-          <button onClick={handleDelete} className="btn-delete">
-            Удалить
-          </button>
+          <Link to={`/incidents/edit/${incident.id}`} className="btn-edit">Редактировать</Link>
+          <button onClick={handleDelete} className="btn-delete">Удалить</button>
         </div>
-        
       </div>
     </div>
   );

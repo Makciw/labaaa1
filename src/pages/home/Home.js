@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { incidentsAPI } from '../../api/incidents';
-import './incidentsList.css';
+import './Home.css';
 
 const getSeverityLabel = (severity) => {
   const labels = {
@@ -51,26 +50,35 @@ function IncidentList() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    incidentsAPI.getAll()
-      .then(data => {
-        setIncidents(Array.isArray(data) ? data : []);
-        setLoading(false);
-      })
-      .catch(err => {
-        console.error('Ошибка загрузки инцидентов:', err);
-        setError(err.message || 'Не удалось загрузить данные');
-        setLoading(false);
-      });
+    loadIncidents();
   }, []);
 
-  const handleDelete = async (id) => {
-    if (!window.confirm('Удалить этот инцидент?')) return;
-    
+  const loadIncidents = async () => {
     try {
-      await incidentsAPI.delete(id);
-      setIncidents(incidents.filter(inc => inc.id !== id));
-    } catch (err) {
-      alert('Ошибка при удалении: ' + err.message);
+      const API_URL = process.env.REACT_APP_API_URL + '/incidents';
+      const response = await axios.get(API_URL);
+      const data = response.data;
+      
+      setIncidents(Array.isArray(data) ? data : []);
+      setLoading(false);
+    } catch (error) {
+      console.error('Ошибка загрузки данных:', error);
+      setLoading(false);
+      alert('Не удалось загрузить данные. Проверьте, запущен ли json-server.');
+    }
+  };
+
+  const deleteIncident = async (id) => {
+    if (window.confirm('Вы уверены, что хотите удалить эту запись?')) {
+      try {
+        const API_URL = process.env.REACT_APP_API_URL + '/incidents';
+        await axios.delete(`${API_URL}/${id}`);
+        setIncidents(incidents.filter(item => item.id !== id));
+        loadIncidents(); // Перезагружаем список
+      } catch (error) {
+        console.error('Ошибка удаления:', error);
+        alert('Не удалось удалить запись');
+      }
     }
   };
 
@@ -102,17 +110,13 @@ function IncidentList() {
             
             <h3 className="incident-title">{incident.title}</h3>
             <p className="incident-type">{getTypeLabel(incident.type)}</p>
-            
             <p className="incident-location">{incident.location}</p>
-            
             <p className="incident-date">
               {incident.date} {incident.time && `в ${incident.time}`}
             </p>
             
             {incident.reportedBy && (
-              <p className="incident-reported">
-                {incident.reportedBy}
-              </p>
+              <p className="incident-reported">{incident.reportedBy}</p>
             )}
             
             <div className="incident-footer">
@@ -120,7 +124,7 @@ function IncidentList() {
                 onClick={(e) => {
                   e.preventDefault();
                   e.stopPropagation();
-                  handleDelete(incident.id);
+                  deleteIncident(incident.id);
                 }}
                 className="btn-delete-small"
                 title="Удалить инцидент"
